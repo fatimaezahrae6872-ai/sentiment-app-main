@@ -4,8 +4,8 @@
 
 | | Membre A | Membre B |
 | --- | --- | --- |
-| Nom | Fatima zahra Attoubi | Étudiant B |
-| Compte GitHub | @fatimaezahrae6872-ai | @etudiant-b |
+| Nom | Fatima zahra Attoubi | Fatima zahra Attoubi |
+| Compte GitHub | @fatimaezahrae6872-ai | @fatimaezahrae6872-ai |
 
 **Dépôt** : https://github.com/fatimaezahrae6872-ai/sentiment-app
 
