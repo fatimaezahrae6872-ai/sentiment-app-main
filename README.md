@@ -72,4 +72,4 @@ sentiment-app/
 | Rôle | Nom | Identifiant GitHub | Travail de la semaine 1 |
 | --- | --- | --- | --- |
 | Membre A | Étudiant A | @etudiant-a | Cadrage cas 1 et 3, configuration de l'environnement, structure du projet |
-| Membre B | [Nom 2] | [@login] | |
+| Membre B | Étudiant B | @etudiant-b | Cadrage cas 2, revue des fiches, tests de l'environnement |
