@@ -4,10 +4,10 @@
 
 | | Membre A | Membre B |
 | --- | --- | --- |
-| Nom | Étudiant A | Étudiant B |
-| Compte GitHub | @etudiant-a | @etudiant-b |
+| Nom | Fatima zahra Attoubi | Étudiant B |
+| Compte GitHub | @fatimaezahrae6872-ai | @etudiant-b |
 
-**Dépôt** : https://github.com/etudiant-a/sentiment-app
+**Dépôt** : https://github.com/fatimaezahrae6872-ai/sentiment-app
 
 ## Comment remplir ce journal
 
