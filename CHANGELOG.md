@@ -4,7 +4,9 @@ Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publ
 
 ## 0.6.0 (TP6) : le paquet
 
-- *À compléter par le binôme : ce qui a changé pour celui qui installe, pour celui qui développe, pour la CI.*
+- Pour celui qui installe : une roue `sentiment_app-0.6.0-py3-none-any.whl` et une commande, `sentiment` (`--version`, `predict`, `serve`, `ui`). Le modèle reste hors de la roue : la variable `SENTIMENT_MODELE` indique son chemin.
+- Pour celui qui développe : `predict.py` est entré dans le paquet `sentiment_app` ; l'API l'importe sans modifier `sys.path`. `pip install -e .` remplace les bricolages de chemin.
+- Pour la CI : scikit-learn épinglé en 1.5, comme dans le paquet ; une étape construit la roue, l'installe dans un environnement neuf et l'essaie hors du dépôt.
 
 ## 0.5.0 (TP5) : l'interface
 
