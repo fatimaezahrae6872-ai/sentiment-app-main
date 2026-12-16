@@ -38,3 +38,8 @@ htmlcov/
 !models/metrics.json
 !data/jeu_or.csv
 !data/avis_exemple.csv
+!data/corpus/
+!data/eval/
+
+data/chroma/
+data/corpus_piege/

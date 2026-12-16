@@ -1,4 +1,4 @@
-"""API REST du classifier de sentiment (TP3, corrigée au TP4).
+"""API REST du classifier de sentiment (TP3, corrigee au TP4) + RAG (TP7).
 
 Lancer : uvicorn api.main:app --reload
 Doc    : http://localhost:8000/docs
@@ -7,11 +7,17 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import Prediction, SentimentClassifier, load_model
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
+
+rag_router: APIRouter | None
+try:
+    from api.rag_router import router as rag_router
+except Exception:
+    rag_router = None
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
@@ -19,12 +25,19 @@ logger = logging.getLogger("sentiment_api")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Charge le modèle une seule fois, avant la première requête."""
-    logger.info("Démarrage de l'API...")
+    """Charge le modele une seule fois, avant la premiere requete."""
+    logger.info("Demarrage de l'API...")
     app.state.classifier = load_model()
-    logger.info("Modèle chargé avec succès : %s", app.state.classifier.model_name)
+    logger.info("Modele charge avec succes : %s", app.state.classifier.model_name)
+    try:
+        from rag.generate import RagPipeline
+        app.state.rag = RagPipeline()
+        logger.info("Pipeline RAG initialise")
+    except Exception as err:
+        app.state.rag = None
+        logger.warning("Pipeline RAG non disponible : %s", err)
     yield
-    logger.info("Arrêt de l'API")
+    logger.info("Arret de l'API")
 
 
 app = FastAPI(
@@ -42,6 +55,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+if rag_router is not None:
+    app.include_router(rag_router)
 
 
 def _classifier() -> SentimentClassifier:
