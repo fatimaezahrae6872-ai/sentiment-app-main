@@ -1,8 +1,13 @@
 """Tests hors ligne du RAG : vrai ChromaDB (dossier temporaire), vrai modèle d'embedding, faux LLM."""
 import json
 
-import chromadb
 import pytest
+
+pytest.importorskip("chromadb")
+pytest.importorskip("sentence_transformers")
+pytest.importorskip("dotenv")
+
+import chromadb
 from chromadb.config import Settings
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
