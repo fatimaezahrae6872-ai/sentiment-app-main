@@ -29,6 +29,9 @@ module = [
 ]
 ignore_missing_imports = true
 
+[tool.coverage.run]
+omit = ["api/rag_main.py", "api/rag_router.py"]
+
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
